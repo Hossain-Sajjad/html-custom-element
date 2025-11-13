@@ -1,16 +1,50 @@
-<!doctype html>
+<!DOCTYPE html>
 <html>
-<head><meta charset="utf-8"><title>Custom Element Demo</title></head>
-<body>
-  <my-greeting></my-greeting>
+  <head>
+    <meta charset="utf-8" />
+    <title>Custom Element Demo</title>
+  </head>
+  <body>
+    <hello-world name="Hossain"></hello-world>
+    <input type="text" placeholder="Type a name" id="nameInput" />
 
-  <script>
-    class MyGreeting extends HTMLElement {
-      connectedCallback() {
-        this.innerHTML = `<p>Hello from MyGreeting! 🌟</p>`;
+    <script>
+      document
+        .getElementById("nameInput")
+        .addEventListener("input", function (event) {
+          const name = event.target.value;
+          const helloWorldElement = document.querySelector("hello-world");
+          helloWorldElement.setAttribute("name", name || "friend");
+          // const helloWorldElements = document.querySelectorAll("hello-world");
+          // helloWorldElements.forEach((el, index) => {
+          //   el.setAttribute("name", name || `friend ${index + 1}`);
+          // });
+        });
+        
+      class HelloWorld extends HTMLElement {
+        static get observedAttributes() {
+          return ["name"];
+        }
+
+        constructor() {
+          super();
+        }
+
+        connectedCallback() {
+          const name = this.getAttribute("name") || "friend";
+          this.render(name);
+        }
+
+        attributeChangedCallback(attr, oldVal, newVal) {
+          if (attr === "name") this.render(newVal);
+        }
+
+        render(name) {
+          this.innerHTML = `<p>Hello, ${name}!</p>`;
+        }
       }
-    }
-    customElements.define('my-greeting', MyGreeting);
-  </script>
-</body>
+
+      customElements.define("hello-world", HelloWorld);
+    </script>
+  </body>
 </html>
