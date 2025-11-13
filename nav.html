@@ -5,8 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Navbar</title>
 </head>
+<style>
+.search-container {
+  margin: 40px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+} 
+</style>
 <body>
-  This is navbar content.
-  Updating the content here.
+  <div class="search-container">
+  <label for="searchInput">Search:</label>
+  <input type="text" placeholder="Search by title or value..." id="searchInput"/>
+  </div>
+  <data-item></data-item>
+  <script src="nav.js"></script>
 </body>
 </html>
