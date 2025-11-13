@@ -1,16 +1,16 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Footer</title>
-</head>
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Custom Element Demo</title></head>
 <body>
+  <my-greeting></my-greeting>
 
-  Hello from Footer!
-
-  This is footer content.
-  Hello 12345
-
+  <script>
+    class MyGreeting extends HTMLElement {
+      connectedCallback() {
+        this.innerHTML = `<p>Hello from MyGreeting! 🌟</p>`;
+      }
+    }
+    customElements.define('my-greeting', MyGreeting);
+  </script>
 </body>
 </html>
