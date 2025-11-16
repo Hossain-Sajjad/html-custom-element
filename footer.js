@@ -5,6 +5,7 @@ class footerData extends HTMLElement {
 
   connectedCallback() {
     this.initData();
+    this.handleEvents();
   }
 
   async initData() {
@@ -21,11 +22,14 @@ class footerData extends HTMLElement {
       this.innerHTML = `<p>No data available</p>`;
       return;
     }
+    const dataCount = document.createElement("p");
+    dataCount.textContent = `Total Posts: ${data.length}`;
+    this.appendChild(dataCount);
     const wrapper = document.createElement("div");
     const content = data
       .map(
         (item) => `
-        <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+        <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;" class="post-item">
           <h3>${item.title}</h3>
           <p>${item.body}</p>
         </div>
@@ -38,7 +42,7 @@ class footerData extends HTMLElement {
 
   searchFunctionality(data) {
     const searchInput = document.getElementById("footerSearchInput");
-    searchInput.addEventListener("input", async (event) => {
+    searchInput.addEventListener("input", (event) => {
       const query = event.target.value.toLowerCase();
       const filteredData = data.filter(
         (item) =>
@@ -47,6 +51,15 @@ class footerData extends HTMLElement {
       );
       this.innerHTML = "";
       this.showUi(filteredData);
+    });
+  }
+
+  handleEvents() {
+    this.addEventListener("click", (e) => {
+      if(e.target.closest('.post-item')){
+        console.log("Footer clicked", e.target);
+        // alert("Footer post item clicked!");
+      }
     });
   }
 
