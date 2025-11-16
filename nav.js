@@ -21,6 +21,33 @@ class DataItem extends HTMLElement {
     super();
   }
 
+  connectedCallback() {
+    this.initData();
+  }
+
+  initData() {
+    if (data) {
+      const wrapper = document.createElement("div");
+      const content = data
+        .map(
+          (item) => `
+        <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
+          <h3>${item.title}</h3>
+          <p>${item.value}</p>
+          <img src="${item.imgSrc}" alt="${item.title}" style="max-width: 400px;width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;"/>
+        </div>
+      `
+        )
+        .join("");
+      wrapper.innerHTML = content;
+      wrapper.style.display = "flex";
+      wrapper.style.gap = "10px";
+      this.appendChild(wrapper);
+    } else {
+      this.innerHTML = `<p>Item not found</p>`;
+    }
+  }
+
   updateItems(items) {
     this.innerHTML = "";
     if (items.length > 0) {
@@ -42,29 +69,6 @@ class DataItem extends HTMLElement {
       this.appendChild(wrapper);
     } else {
       this.innerHTML = `<p>No items match your search</p>`;
-    }
-  }
-
-  connectedCallback() {
-    if (data) {
-      const wrapper = document.createElement("div");
-      const content = data
-        .map(
-          (item) => `
-        <div style="border: 1px solid #ccc; padding: 10px; margin: 10px 0;">
-          <h3>${item.title}</h3>
-          <p>${item.value}</p>
-          <img src="${item.imgSrc}" alt="${item.title}" style="max-width: 400px;width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;"/>
-        </div>
-      `
-        )
-        .join("");
-      wrapper.innerHTML = content;
-      wrapper.style.display = "flex";
-      wrapper.style.gap = "10px";
-      this.appendChild(wrapper);
-    } else {
-      this.innerHTML = `<p>Item not found</p>`;
     }
   }
 }
