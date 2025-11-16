@@ -1,39 +1,25 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar</title>
+</head>
+<style>
+.search-container {
+  margin: 40px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+} 
+</style>
 <body>
-<number-display value="0"></number-display>
-
-<script>
-class NumberDisplay extends HTMLElement {
-  static get observedAttributes() { return ['value']; }
-
-  get value() {
-    return Number(this.getAttribute('value'));
-  }
-
-  set value(v) {
-    this.setAttribute('value', v);
-  }
-
-  attributeChangedCallback() {
-    this.render();
-  }
-
-  connectedCallback() {
-    this.render();
-  }
-
-  render() {
-    this.innerHTML = `<h3>Value: ${this.value}</h3>`;
-  }
-}
-
-customElements.define('number-display', NumberDisplay);
-
-// Test: change via JS property
-const el = document.querySelector('number-display');
-setInterval(() => el.value++, 1000);
-</script>
-
+  <div class="search-container">
+  <label for="searchInput">Search:</label>
+  <input type="text" placeholder="Search by title or value..." id="searchInput"/>
+  </div>
+  <data-item></data-item>
+  <script src="nav.js"></script>
 </body>
 </html>

@@ -1,50 +1,27 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <title>Custom Element Demo</title>
-  </head>
-  <body>
-    <hello-world name="Hossain"></hello-world>
-    <input type="text" placeholder="Type a name" id="nameInput" />
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Footer</title>
 
-    <script>
-      document
-        .getElementById("nameInput")
-        .addEventListener("input", function (event) {
-          const name = event.target.value;
-          const helloWorldElement = document.querySelector("hello-world");
-          helloWorldElement.setAttribute("name", name || "friend");
-          // const helloWorldElements = document.querySelectorAll("hello-world");
-          // helloWorldElements.forEach((el, index) => {
-          //   el.setAttribute("name", name || `friend ${index + 1}`);
-          // });
-        });
-        
-      class HelloWorld extends HTMLElement {
-        static get observedAttributes() {
-          return ["name"];
-        }
+<style>
+.footer-search-container {
+  margin: 40px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+} 
+</style>
 
-        constructor() {
-          super();
-        }
-
-        connectedCallback() {
-          const name = this.getAttribute("name") || "friend";
-          this.render(name);
-        }
-
-        attributeChangedCallback(attr, oldVal, newVal) {
-          if (attr === "name") this.render(newVal);
-        }
-
-        render(name) {
-          this.innerHTML = `<p>Hello, ${name}!</p>`;
-        }
-      }
-
-      customElements.define("hello-world", HelloWorld);
-    </script>
-  </body>
+</head>
+<body>
+  <div class="footer-search-container">
+    <label for="footerSearchInput">Search:</label>
+    <input type="text" placeholder="Search..." id="footerSearchInput"/>
+  </div>
+  <footer-data></footer-data>
+  <script src="footer.js"></script>
+</body>
 </html>
