@@ -1,4 +1,4 @@
-class footerData extends HTMLElement {
+class testData extends HTMLElement {
   constructor() {
     super();
   }
@@ -41,7 +41,7 @@ class footerData extends HTMLElement {
   }
 
   searchFunctionality(data) {
-    const searchInput = document.getElementById("footerSearchInput");
+    const searchInput = document.getElementById("testSearchInput");
     searchInput.addEventListener("input", (event) => {
       const query = event.target.value.toLowerCase();
       const filteredData = data.filter(
@@ -57,8 +57,8 @@ class footerData extends HTMLElement {
   handleEvents() {
     this.addEventListener("click", (e) => {
       if(e.target.closest('.post-item')){
-        console.log("Footer clicked", e.target);
-        // alert("Footer post item clicked!");
+        console.log("Data clicked", e.target);
+        // alert("Post item clicked!");
       }
     });
   }
@@ -72,10 +72,10 @@ class footerData extends HTMLElement {
       const data = await res.json();
       return data;
     } catch (error) {
-      console.error("Error fetching footer data:", error);
+      console.error("Error fetching data:", error);
       return null;
     }
   }
 }
 
-customElements.define("footer-data", footerData);
+customElements.define("test-data", testData);
